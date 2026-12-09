@@ -3,7 +3,7 @@
  * Plugin Name:       Abtion Block Library
  * Plugin URI:        https://abtion.com
  * Description:       Abtion Block Library is a collection of custom blocks.
- * Version:           1.12.0
+ * Version:           1.12.1
  * Requires at least: 6.6
  * Requires PHP:      7.2
  * Author:            Abtion
@@ -168,3 +168,35 @@ function abtion_block_library_slider_query_normalize( string $block_content, arr
 }
 
 add_filter( 'render_block_core/query', 'abtion_block_library_slider_query_normalize', 10, 2 );
+
+/**
+ * Rewrite the legacy init directive in saved multi-switch panel markup.
+ *
+ * Before 1.12.1 the block saved `data-wp-init--setup`. WordPress 7.2 skips
+ * `data-wp-init` directives that have a suffix, so the panel never set its
+ * first tab active. The block's save now outputs plain `data-wp-init`, but
+ * posts saved earlier keep the old attribute until re-saved in the editor, so
+ * rewrite it on output.
+ *
+ * @param string $block_content The block HTML output.
+ */
+function abtion_block_library_multi_switch_panel_init_directive( string $block_content ): string {
+	$tags = new WP_HTML_Tag_Processor( $block_content );
+
+	if ( ! $tags->next_tag() ) {
+		return $block_content;
+	}
+
+	$callback = $tags->get_attribute( 'data-wp-init--setup' );
+
+	if ( ! is_string( $callback ) ) {
+		return $block_content;
+	}
+
+	$tags->remove_attribute( 'data-wp-init--setup' );
+	$tags->set_attribute( 'data-wp-init', $callback );
+
+	return $tags->get_updated_html();
+}
+
+add_filter( 'render_block_abtion-block-library/multi-switch-panel', 'abtion_block_library_multi_switch_panel_init_directive' );
