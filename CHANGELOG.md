@@ -227,3 +227,10 @@ The format is based on (Keep a Changelog)[https://keepachangelog.com/en/1.1.0/],
 ### Added
 
 - Slider: new dynamic content source. A "Load posts dynamically" toggle lets the slider render a query loop (any post type) as slides instead of manually-added slides. Available for all behaviors. The query output is normalized server-side into the slider's existing markup, so no styling or behavior changes are needed.
+
+## [1.12.1] - 2026-12-09
+
+### Fixed
+
+- Slider and Multi Switch Panel did not initialize on WordPress 7.2. Both used the two-hyphen `data-wp-init--setup` directive, which WordPress 7.2 skips. They now use plain `data-wp-init`.
+- Multi Switch Panel: existing blocks saved with the old attribute are migrated in the editor (block deprecation), and the old attribute is rewritten on output so published pages work without re-saving.

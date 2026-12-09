@@ -45,7 +45,7 @@
 	);
 	?>
 		data-wp-interactive="abtion-block-library/slider"
-		data-wp-init--setup="callbacks.setup"
+		data-wp-init="callbacks.setup"
 	<?php
 		// wp_interactivity_data_wp_context() returns safe, JSON-encoded/escaped interactivity context attributes.
 		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
